@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Zeeshan – Electrical Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --blue: #1a5276;
+    --accent: #2e86c1;
+    --gold: #c9a84c;
+    --light: #f4f7fb;
+    --muted: #6b7c93;
+    --border: #dce5f0;
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light);
+    color: var(--navy);
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  .cv {
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(13,27,42,.13);
+    animation: fadeUp .5s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(18px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--navy);
+    padding: 44px 48px 38px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content:'';
+    position:absolute; top:-70px; right:-70px;
+    width:300px; height:300px; border-radius:50%;
+    background: rgba(46,134,193,.1);
+  }
+  .header::after {
+    content:'';
+    position:absolute; bottom:-50px; left:180px;
+    width:160px; height:160px; border-radius:50%;
+    background: rgba(201,168,76,.07);
+  }
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 44px;
+    color: var(--white);
+    letter-spacing: -.5px;
+    line-height: 1.1;
+    position: relative;
+  }
+  .header h1 span { color: var(--gold); }
+  .header .role {
+    margin-top: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,.55);
+    letter-spacing: 2.8px;
+    text-transform: uppercase;
+    position: relative;
+  }
+  .header .objective {
+    margin-top: 14px;
+    font-size: 13.5px;
+    color: rgba(255,255,255,.72);
+    line-height: 1.7;
+    max-width: 540px;
+    position: relative;
+  }
+  .contact-pills {
+    margin-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    position: relative;
+  }
+  .pill {
+    display: flex; align-items: center; gap: 7px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.14);
+    color: rgba(255,255,255,.88);
+    padding: 5px 13px;
+    border-radius: 100px;
+    font-size: 12.5px;
+  }
+  .pill svg { width:13px; height:13px; flex-shrink:0; }
+
+  /* Profile image */
+  .profile-img {
+    position: absolute;
+    top: 36px;
+    right: 48px;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(255,255,255,0.85);
+    object-fit: cover;
+    z-index: 2;
+    background: rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .profile-img-placeholder {
+    position: absolute;
+    top: 36px;
+    right: 48px;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(255,255,255,0.85);
+    z-index: 2;
+    background: rgba(255,255,255,0.10);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .profile-img-placeholder svg {
+    width: 44px;
+    height: 44px;
+    opacity: 0.45;
+  }
+
+  /* BODY GRID */
+  .body { display: grid; grid-template-columns: 1fr 252px; }
+  .main  { padding: 42px 40px 42px 48px; border-right: 1px solid var(--border); }
+  .aside { padding: 42px 30px; background: #f8fafd; }
+
+  /* Section */
+  .section { margin-bottom: 36px; }
+  .section:last-child { margin-bottom: 0; }
+
+  .section-title {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 20px;
+  }
+  .section-title h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px; color: var(--blue); white-space: nowrap;
+  }
+  .section-title .line { flex:1; height:1px; background: linear-gradient(to right, var(--border), transparent); }
+  .icon-badge {
+    width:28px; height:28px; border-radius:6px;
+    background: var(--accent);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .icon-badge svg { width:14px; height:14px; stroke:#fff; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+  /* Education entry */
+  .entry { padding-left: 18px; position: relative; margin-bottom: 20px; }
+  .entry:last-child { margin-bottom: 0; }
+  .entry::before {
+    content:''; position:absolute; left:0; top:7px;
+    width:7px; height:7px; border-radius:50%; background: var(--gold);
+  }
+  .entry-title { font-size: 15px; font-weight: 600; color: var(--navy); }
+  .entry-sub   { font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .entry-date  {
+    display:inline-block; margin-top:6px;
+    font-size:11.5px; font-weight:500; color: var(--accent);
+    background: rgba(46,134,193,.08);
+    border: 1px solid rgba(46,134,193,.2);
+    padding: 2px 9px; border-radius: 100px;
+  }
+
+  /* Tags */
+  .tags { display:flex; flex-wrap:wrap; gap:8px; }
+  .tag {
+    background: var(--light);
+    border: 1px solid var(--border);
+    color: var(--navy);
+    font-size: 12.5px; font-weight:500;
+    padding: 5px 12px; border-radius: 6px;
+    transition: all .2s;
+  }
+  .tag:hover { border-color:var(--accent); color:var(--accent); background:rgba(46,134,193,.05); }
+
+  /* Internship */
+  .intern-item {
+    padding: 13px 16px;
+    border-left: 3px solid var(--accent);
+    background: rgba(46,134,193,.04);
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 12px;
+    font-size: 13px; line-height: 1.65; color: #334155;
+  }
+  .intern-item:last-child { margin-bottom:0; }
+  .intern-item strong { color: var(--navy); display:block; margin-bottom:3px; }
+  .intern-item ul {
+    margin-top: 5px;
+    padding-left: 16px;
+    list-style: disc;
+  }
+  .intern-item ul li {
+    margin-bottom: 2px;
+  }
+
+  /* Soft skills */
+  .soft-list { list-style:none; }
+  .soft-list li {
+    display:flex; align-items:flex-start; gap:9px;
+    padding: 8px 0; font-size:13px; color:#334155;
+    border-bottom: 1px solid var(--border); line-height:1.55;
+  }
+  .soft-list li:last-child { border-bottom:none; }
+  .soft-list li::before {
+    content:''; width:6px; height:6px; border-radius:50%;
+    background: var(--gold); flex-shrink:0; margin-top:5px;
+  }
+
+  /* Aside section title */
+  .aside .section-title h2 { font-size:15px; }
+
+  /* Personal info */
+  .info-table { width:100%; border-collapse:collapse; }
+  .info-table td { padding:5px 0; font-size:12.5px; vertical-align:top; }
+  .info-table td:first-child { color:var(--muted); font-weight:500; width:46%; }
+  .info-table td:last-child  { color:var(--navy); }
+
+  /* Hobby chips */
+  .hobby-chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .hobby-chip {
+    background:var(--white);
+    border:1px solid var(--border);
+    font-size:11.5px; padding:4px 10px;
+    border-radius:100px; color:var(--navy);
+  }
+
+  /* Ref */
+  .ref-box {
+    background:var(--white);
+    border:1px dashed var(--border);
+    border-radius:8px; padding:14px;
+    text-align:center; font-size:12.5px;
+    color:var(--muted); font-style:italic;
+  }
+
+  @media print {
+    body { background:#fff; padding:0; }
+    .cv { box-shadow:none; border-radius:0; max-width:100%; }
+    @page { margin:0; size: A4; }
+  }
+
+  @media (max-width:640px) {
+    .body { grid-template-columns:1fr; }
+    .main  { padding:28px 24px; border-right:none; border-bottom:1px solid var(--border); }
+    .aside { padding:28px 24px; }
+    .header { padding:30px 24px; }
+    .header h1 { font-size:34px; }
+    .profile-img { top: 24px; right: 24px; width: 72px; height: 72px; }
+  }
+</style>
+</head>
+<body>
+
+<article class="cv" itemscope itemtype="https://schema.org/Person">
+
+  <!-- HEADER -->
+  <header class="header">
+    <h1><span itemprop="givenName">Muhammad</span> <span itemprop="familyName" style="color:var(--gold)">Zeeshan</span></h1>
+    <p class="role" itemprop="jobTitle">Electrical Engineer Technology</p>
+    <p class="objective">
+      A dedicated and results-driven Electrical Engineering Technology graduate seeking a challenging role where I can apply my technical expertise in hardware systems, biomedical equipment, and control systems to drive innovation and deliver reliable engineering solutions.
+    </p>
+    <div class="contact-pills">
+      <span class="pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <span itemprop="email">zeeshanqazi0082@gmail.com</span>
+      </span>
+      <span class="pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.09 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"/></svg>
+        <span itemprop="telephone">0303-3008282</span>
+      </span>
+      <span class="pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span itemprop="addressLocality">Sargodha, Pakistan</span>
+      </span>
+      <span class="pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        <span>linkedin.com/in/muhammad-zeeshan</span>
+      </span>
+    </div>
+
+    <img class="profile-img" src="dp.jpeg" alt="Muhammad Zeeshan" />
+
+  </header>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- Education -->
+      <section class="section">
+        <div class="section-title">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <h2>Education</h2>
+          <div class="line"></div>
+        </div>
+        <div class="entry">
+          <div class="entry-title">BS. Electrical Engineering Technology</div>
+          <div class="entry-sub">University of Sargodha</div>
+          <span class="entry-date">2020 – 2024</span>
+        </div>
+        <div class="entry">
+          <div class="entry-title">FSC Pre-Engineering</div>
+          <div class="entry-sub">Punjab Groups of College, Sargodha</div>
+          <span class="entry-date">2018 – 2020</span>
+        </div>
+      </section>
+
+      <!-- Internship -->
+      <section class="section">
+        <div class="section-title">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          </div>
+          <h2>Internship Experience</h2>
+          <div class="line"></div>
+        </div>
+        <div class="intern-item">
+          <strong>Biomedical Technician — BERC (Biomedical Equipment Resource Center)</strong>
+          <ul>
+            <li>Performed maintenance and troubleshooting of biomedical equipment</li>
+            <li>Assisted in calibration and testing of medical devices</li>
+            <li>Improved equipment reliability through preventive maintenance</li>
+          </ul>
+        </div>
+        <div class="intern-item">
+          <strong>Biomedical Technician Intern — Popular International Company, Faisalabad (1 Month)</strong>
+          <ul>
+            <li>Worked in a professional biomedical lab environment</li>
+            <li>Assisted engineers in installation and troubleshooting of medical equipment</li>
+            <li>Gained hands-on experience with real-world healthcare devices and safety standards</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Technical Skills -->
+      <section class="section">
+        <div class="section-title">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <h2>Technical Skills</h2>
+          <div class="line"></div>
+        </div>
+        <div class="tags">
+          <span class="tag">Testing Equipment &amp; Tools</span>
+          <span class="tag">Control System Design</span>
+          <span class="tag">Electronic Components &amp; Systems</span>
+          <span class="tag">Power Distribution Systems</span>
+          <span class="tag">PLC Programming</span>
+          <span class="tag">MATLAB</span>
+          <span class="tag">MS Office Suite</span>
+          <span class="tag">Biomedical Equipment</span>
+          <span class="tag">Hardware Implementation</span>
+        </div>
+      </section>
+
+      <!-- Interpersonal Skills -->
+      <section class="section">
+        <div class="section-title">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h2>Interpersonal Skills</h2>
+          <div class="line"></div>
+        </div>
+        <ul class="soft-list">
+          <li>Strong leadership and presentation skills</li>
+          <li>Collaborative problem solving and effective organizing</li>
+          <li>Proven team player with ability to build, coach, and lead teams</li>
+          <li>Performs well under pressure and tight deadlines</li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- ASIDE -->
+    <aside class="aside">
+
+      <section class="section">
+        <div class="section-title">
+          <h2>Personal Info</h2>
+          <div class="line"></div>
+        </div>
+        <table class="info-table" aria-label="Personal Information">
+          <tbody>
+            <tr><td>Gender</td><td>Male</td></tr>
+            <tr><td>Date of Birth</td><td>1 April, 2002</td></tr>
+            <tr><td>Languages</td><td>English, Urdu</td></tr>
+            <tr><td>Nationality</td><td>Pakistani</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <h2>Tools</h2>
+          <div class="line"></div>
+        </div>
+        <div class="tags">
+          <span class="tag">MATLAB</span>
+          <span class="tag">MS Office</span>
+          <span class="tag">PLC</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <h2>Hobbies</h2>
+          <div class="line"></div>
+        </div>
+        <div class="hobby-chips">
+          <span class="hobby-chip">🏏 Cricket</span>
+          <span class="hobby-chip">📱 Social Media</span>
+          <span class="hobby-chip">📰 Current Affairs</span>
+          <span class="hobby-chip">📚 Book Reading</span>
+          <span class="hobby-chip">🌐 Internet Browsing</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <h2>References</h2>
+          <div class="line"></div>
+        </div>
+        <div class="ref-box">Will be furnished upon request.</div>
+      </section>
+
+    </aside>
+  </div>
+</article>
+
+</body>
+</html>
